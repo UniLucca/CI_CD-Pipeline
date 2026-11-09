@@ -4,7 +4,7 @@
   * Lint zum Codingstandard einhalten
   * Unittests
   * Einfache CRUD Applikation
-### Muajed Mailow 77: CI/CD-Pipeline (CI/CD-Pipeline & Registry (GitHub Actions/GitLab CI)):
+### Muajed Mailow 770025: CI/CD-Pipeline (CI/CD-Pipeline & Registry (GitHub Actions/GitLab CI)):
   * Einrichtung der Pipeline
   * Einrichtung in Github Actions
   * Von Git push bis Deployment 
