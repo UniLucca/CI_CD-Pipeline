@@ -14,7 +14,7 @@
 ### Finn-Lukas Hoppe 77: Kubernetes-Deployment, Sicherheit & Rollback 
   * Rollenverteilung (Admin, Entwickler)
   * Rollback
-  * Somke Testing
+  * Smoke Testing
    
 ### Schnittstellen:  
 * Dockerfile & Tests (A zu B)
