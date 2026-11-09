@@ -1,19 +1,20 @@
 # Projektplanung
-### Person A: Application und Container  (API, Tests, Dockerfile, Testfälle die schiefgehen würden, CodeTesting, APITesting, Unittest, EndToEndTest, Lint):
+### Lucca Einicke 770516: Application und Container  (API, Tests, Dockerfile, Testfälle die schiefgehen würden, CodeTesting, APITesting, Unittest, EndToEndTest, Lint):
   * End-To-End Tests einrichten
   * Lint zum Codingstandard einhalten
   * Unittests
   * Einfache CRUD Applikation
-### Person B: CI/CD-Pipeline (CI/CD-Pipeline & Registry (GitHub Actions/GitLab CI)):
+### Muajed Mailow 77: CI/CD-Pipeline (CI/CD-Pipeline & Registry (GitHub Actions/GitLab CI)):
   * Einrichtung der Pipeline
   * Einrichtung in Github Actions
   * Von Git push bis Deployment 
   * Versioncontrol
   * Testumgebung
   * Auto deployment
-### Person C: Kubernetes-Deployment, Sicherheit & Rollback 
+### Finn-Lukas Hoppe 77: Kubernetes-Deployment, Sicherheit & Rollback 
   * Rollenverteilung (Admin, Entwickler)
   * Rollback
+  * Somke Testing
    
 ### Schnittstellen:  
 * Dockerfile & Tests (A zu B)
