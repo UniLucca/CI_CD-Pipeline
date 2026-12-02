@@ -5,3 +5,9 @@
 * Events
 * Jobs
 * Workflows
+
+* CI - Continous Integration
+* CD - Continous Deployment
+
+*  Workflowsyntax
+* 
