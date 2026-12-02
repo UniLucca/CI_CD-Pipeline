@@ -1,0 +1,66 @@
+#TODO: kubeconfig for cluster authentication, kubectl into workflow + kubectl deploy command, kubectl rollout 
+name: CI/CD Pipeline    # workflow name
+on:                     # trigger condition
+  push:           
+    branches: 
+      - main
+      - 'B-(Muajed)'
+  pull_request:
+    branches:
+      - main
+      - 'B-(Muajed)'
+
+# Alle jobs im workflow are allowed to read
+permissions:
+  contents: read
+# CHANGE TO DOCKER BUILD AND PYTEST LATER
+jobs:                       # Steps in workflow that are run by the same runner
+  lint:                     # Id of Job   
+    runs-on: ubuntu-latest  # type of machine the job is run on
+    steps:                  # sequence of tasks (Own process in runner environment)
+      - uses: actions/checkout@v4    # Selects an action to run as part of a step in your job (Checkouts rolling release here) .Defined by docker-containerimage or the same repo the workflow is in 
+      - name: Lint
+        run: echo "Lint-Befehle der FastAPI Anwendung wird hier eingefügt"
+
+  test:
+    runs-on: ubuntu-latest
+    needs: lint             # Lint must complete sucessfully before UnitTests run
+    steps:
+      - uses: actions/checkout@v4
+      - name: UnitTests 
+        run: echo "(Unit) TestBefehle der FastAPI Anwendung wird hier eingefügt"
+
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read      # needed for actions and checkout
+      packages: write     # write options for build-and-push job only
+    needs: test
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set lowercase image name
+        run: echo "IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+      - name: Docker Meta   # Docker meta Action
+        id: meta            # step id
+        uses: docker/metadata-action@v5 # automatic tagging and labeling action
+        with:
+          images: ghcr.io/${{ env.IMAGE_NAME }}  # ghcr.io/UniLucca/CI_CD-Pipeline will become name of the image. Tags below show which Branch the image is from, the Git-commit-sha and if it's the defauflt branch (example tags: main, a1b2c3d, latest) IMPORTANT FOR DEPLOYMENTS AND ROLLBACKS
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix=
+            type=raw,value=latest,enable={{is_default_branch}}
+      - name: Login to GHCR    # Authentication of Runner for GitHub Container Registry
+        uses: docker/login-action@v3  
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}         # Person who caused the workflow
+          password: ${{ secrets.GITHUB_TOKEN }} # temporary token
+      - name: Build and Push (Platzhalter)
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+ 
