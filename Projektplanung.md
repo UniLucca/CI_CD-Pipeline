@@ -11,7 +11,7 @@
   * Versioncontrol
   * Testumgebung
   * Auto deployment
-### Finn-Lukas Hoppe 77: Kubernetes-Deployment, Sicherheit & Rollback 
+### Finn-Lukas Hoppe 770888: Kubernetes-Deployment, Sicherheit & Rollback 
   * Rollenverteilung (Admin, Entwickler)
   * Rollback
   * Smoke Testing
