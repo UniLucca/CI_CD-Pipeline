@@ -45,7 +45,7 @@ jobs:                       # Steps in workflow that are run by the same runner
         id: meta            # step id
         uses: docker/metadata-action@v5 # automatic tagging and labeling action
         with:
-          images: ghcr.io/${{ env.IMAGE_NAME }}  # ghcr.io/UniLucca/CI_CD-Pipeline will become name of the image. Tags below show which Branch the image is from, the Git-commit-sha and if it's the defauflt branch (example tags: main, a1b2c3d, latest) IMPORTANT FOR DEPLOYMENTS AND ROLLBACKS
+          images: ${{ env.IMAGE_NAME }}  # ghcr.io/UniLucca/CI_CD-Pipeline will become name of the image. Tags below show which Branch the image is from, the Git-commit-sha and if it's the defauflt branch (example tags: main, a1b2c3d, latest) IMPORTANT FOR DEPLOYMENTS AND ROLLBACKS
           tags: |
             type=ref,event=branch
             type=sha,prefix=
