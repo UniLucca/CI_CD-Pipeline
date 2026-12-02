@@ -1,4 +1,4 @@
-#TODO: kubeconfig for cluster authentication, kubectl into workflow + kubectl deploy command, kubectl rollout. Dont forget to update GitHub
+#TODO: kubeconfig for cluster authentication, kubectl into workflow + kubectl deploy command, kubectl rollout.
 name: CI/CD Pipeline    # workflow name
 on:                     # trigger condition
   push:           
